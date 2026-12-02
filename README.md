@@ -4,7 +4,8 @@ An analytics project on casual and part-time staff payroll at a university: how 
 
 The repository contains eight relational CSV tables covering 250 employees across 8 departments and 30 fortnightly pay periods (May 2025 – June 2026).
 
-> **Note:** This is a practice / simulated dataset. It contains no real personal or payroll information. 
+> **Note:** This is a practice / simulated dataset. It contains no real personal or payroll information. *(Edit this line if your data source differs.)*
+
 ---
 
 ## Business Questions
@@ -85,7 +86,7 @@ Profiling the raw files surfaced several issues worth handling before analysis:
 
 ## Tools
 
-SQL · Python (pandas) · Power BI / Tableau 
+SQL · Python (pandas) · Power BI / Tableau *(delete any that don't apply)*
 
 ---
 
@@ -132,72 +133,7 @@ print(df["late_submission"].mean())
 
 ## Key Findings
 
-*Analysis run in Python (pandas, SciPy). Exact duplicate timesheets were removed for the headline rates (3,971 unique employee / pay-period records). Negative and extreme hours were left in place and flagged, not corrected.*
-
-### 1. Timesheet submission and approval
-
-| Metric | Result |
-|---|---|
-| Timesheet status | 94.9% Approved, 3.3% Pending, 1.8% Rejected |
-| Late submission rate (submitted after the deadline) | **10.0%** (397 of 3,961 timesheets with a submission time) |
-| Median lateness when late | about 15 hours past the deadline |
-| Median time from submission to approval | about 21 hours (90th percentile about 37 hours) |
-| Approved after the submission deadline | about 45% of approved timesheets |
-
-- All 131 pending timesheets sit in the final pay period (30), so they look like in-progress approvals rather than a backlog.
-- Late submission is fairly even across departments (9.0% to 11.2%) but higher at **HEW 5 (13.6%)** and **Student Rate B (12.9%)** than at HEW 3/4 and Student Rate A (about 9%).
-
-### 2. Payroll corrections
-
-| Metric | Result |
-|---|---|
-| Total corrections | 256 (every correction is on a different timesheet) |
-| **Correction rate** | **about 6.4 per 100 timesheets** |
-| Total hours adjusted | 1,979 hours (average about 7.7 hours per correction) |
-
-| Reason | Count | Share |
-|---|---|---|
-| Missed pay run - paid next cycle | 76 | 29.7% |
-| Hours underpaid | 72 | 28.1% |
-| Missed pay run - off-cycle payment | 60 | 23.4% |
-| Incorrect rate applied | 22 | 8.6% |
-| Duplicate entry removed | 15 | 5.9% |
-| Hours keyed incorrectly | 11 | 4.3% |
-
-- **Late submission is the main driver.** 52% of late timesheets needed a correction, against 1.3% of on-time ones. 206 of the 256 corrections (about 80%) are on late timesheets, covering "missed pay run" and "hours underpaid" (the other 2 missed-pay-run cases have no submission time recorded). The other three reasons (rate, duplicate, keying errors) are all on on-time timesheets.
-- **By department:** Student Success (7.6 per 100) and International Student Services (7.5) are highest; School of Health Sciences (4.3) is lowest.
-- **By award level:** HEW 5 (9.3 per 100) and Student Rate B (8.0) are highest; Student Rate A (5.6) is lowest.
-- **Over time:** the rate peaked early (pay period 7 at 15.0 per 100) and is mostly below 6 in later periods. Recent periods may be understated because corrections are raised after the pay date.
-
-### 3. Staff survey: "I am paid accurately and on time" (1-5)
-
-| | Wave 1 (Aug 2025) | Wave 2 (Jun 2026) |
-|---|---|---|
-| Responses | 115 | 115 |
-| Mean score | 3.16 | **3.53** |
-| Favourable (score 4-5) | 38.3% | **49.6%** |
-
-- The average rose by about 0.37 points, which is statistically significant (Welch t-test p = 0.009; Mann-Whitney p = 0.008). Most of the shift is fewer "2" responses (23 down to 8) and more "5" responses (11 up to 26).
-- Staff who had at least one correction scored lower on average (3.21) than staff with none (3.49). The relationship is weak (Spearman rho = -0.16, p = 0.035).
-- Only 51 employees answered both waves, so the comparison is between two overlapping groups, not a true before/after panel. The result shows association, not cause.
-
-### 4. Leave and hours
-
-- Leave totals 2,041 hours across 197 requests: **unpaid 1,008 h**, annual 736 h, personal 297 h. School of Business and Student Success log the most leave hours.
-- Overtime appears on 202 timesheets (5.1%), totalling 465 hours.
-
-### 5. Data quality issues found
-
-- 8 exact duplicate timesheet rows (IDs 3972-3979), removed from headline rates.
-- 6 timesheets with negative hours (down to -38.5) and 4 above 100 hours in one fortnight (up to 350); all are marked Approved and should be reviewed at source.
-- 14 approved timesheets with an approval time earlier than the submission time.
-- 125 approved timesheets have no `approved_by` value.
-
-### Recommendations
-
-1. Focus on reducing late submissions, for example earlier reminders, especially for HEW 5 and Student Rate B staff, since this prevents most corrections.
-2. Add validation to timesheet entry to block negative and implausibly large hours.
-3. Check the approval workflow so that every approval records an approver and a valid timestamp.
+*(Add your results here once the analysis is complete, for example: late submission rate, correction rate per 100 timesheets, top correction reasons, survey score change between Wave 1 and Wave 2.)*
 
 ---
 
@@ -205,3 +141,5 @@ print(df["late_submission"].mean())
 
 **Celine Nguyen Tran**
 Data Analyst · Bachelor of Applied Data Science & Bachelor of Business (Finance), Western Sydney University
+
+[LinkedIn](#) · [Email](#)
