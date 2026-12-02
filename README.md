@@ -141,5 +141,3 @@ print(df["late_submission"].mean())
 
 **Celine Nguyen Tran**
 Data Analyst · Bachelor of Applied Data Science & Bachelor of Business (Finance), Western Sydney University
-
-[LinkedIn](#) · [Email](#)
