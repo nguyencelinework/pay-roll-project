@@ -4,7 +4,7 @@ An analytics project on casual and part-time staff payroll at a university: how 
 
 The repository contains eight relational CSV tables covering 250 employees across 8 departments and 30 fortnightly pay periods (May 2025 – June 2026).
 
-> **Note:** This is a practice / simulated dataset. It contains no real personal or payroll information. *(Edit this line if your data source differs.)*
+> **Note:** This is a practice / simulated dataset. It contains no real personal or payroll information. 
 
 ---
 
