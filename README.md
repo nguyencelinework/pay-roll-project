@@ -86,7 +86,7 @@ Profiling the raw files surfaced several issues worth handling before analysis:
 
 ## Tools
 
-SQL · Python (pandas) · Power BI / Tableau *(delete any that don't apply)*
+SQL · Python (pandas) · Power BI 
 
 ---
 
